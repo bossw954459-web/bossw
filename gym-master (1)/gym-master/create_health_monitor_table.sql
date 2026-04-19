@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS gym.sys_health_monitor (
+  id bigint(20) NOT NULL AUTO_INCREMENT,
+  user_id bigint(20) DEFAULT NULL,
+  user_name varchar(50) DEFAULT NULL,
+  height double DEFAULT NULL,
+  weight double DEFAULT NULL,
+  body_fat_rate double DEFAULT NULL,
+  muscle_rate double DEFAULT NULL,
+  heart_rate int(11) DEFAULT NULL,
+  blood_pressure varchar(20) DEFAULT NULL,
+  blood_sugar double DEFAULT NULL,
+  exercise_type varchar(100) DEFAULT NULL,
+  exercise_duration int(11) DEFAULT NULL,
+  exercise_intensity varchar(50) DEFAULT NULL,
+  calories_burned int(11) DEFAULT NULL,
+  feelings varchar(200) DEFAULT NULL,
+  analysis_result text,
+  suggestions text,
+  create_date datetime DEFAULT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;

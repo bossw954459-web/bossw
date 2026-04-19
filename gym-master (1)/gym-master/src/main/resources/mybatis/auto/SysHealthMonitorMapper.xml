@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fc.test.mapper.auto.SysHealthMonitorMapper">
+  <resultMap id="BaseResultMap" type="com.fc.test.model.auto.SysHealthMonitor">
+    <result column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="user_name" jdbcType="VARCHAR" property="userName" />
+    <result column="height" jdbcType="DECIMAL" property="height" />
+    <result column="weight" jdbcType="DECIMAL" property="weight" />
+    <result column="body_fat_rate" jdbcType="DECIMAL" property="bodyFatRate" />
+    <result column="muscle_rate" jdbcType="DECIMAL" property="muscleRate" />
+    <result column="heart_rate" jdbcType="INTEGER" property="heartRate" />
+    <result column="blood_pressure" jdbcType="VARCHAR" property="bloodPressure" />
+    <result column="blood_sugar" jdbcType="DECIMAL" property="bloodSugar" />
+    <result column="exercise_type" jdbcType="VARCHAR" property="exerciseType" />
+    <result column="exercise_duration" jdbcType="INTEGER" property="exerciseDuration" />
+    <result column="exercise_intensity" jdbcType="VARCHAR" property="exerciseIntensity" />
+    <result column="calories_burned" jdbcType="DECIMAL" property="caloriesBurned" />
+    <result column="feelings" jdbcType="VARCHAR" property="feelings" />
+    <result column="analysis_result" jdbcType="VARCHAR" property="analysisResult" />
+    <result column="suggestions" jdbcType="VARCHAR" property="suggestions" />
+    <result column="create_date" jdbcType="TIMESTAMP" property="createDate" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+<sql id="Base_Column_List">
+  	  	      	id,
+       	  	      	user_id,
+       	  	      	user_name,
+       	  	      	height,
+       	  	      	weight,
+       	  	      	body_fat_rate,
+       	  	      	muscle_rate,
+       	  	      	heart_rate,
+       	  	      	blood_pressure,
+       	  	      	blood_sugar,
+       	  	      	exercise_type,
+       	  	      	exercise_duration,
+       	  	      	exercise_intensity,
+       	  	      	calories_burned,
+       	  	      	feelings,
+       	  	      	analysis_result,
+       	  	      	suggestions,
+       	  	      	create_date
+       	</sql>
+  <select id="selectByExample" parameterType="com.fc.test.model.auto.SysHealthMonitorExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from t_sys_health_monitor
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from t_sys_health_monitor
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from t_sys_health_monitor
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.fc.test.model.auto.SysHealthMonitorExample">
+    delete from t_sys_health_monitor
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  
+  <insert id="insert" parameterType="com.fc.test.model.auto.SysHealthMonitor">
+    insert into t_sys_health_monitor (
+      	  	       id,
+       	  	       user_id,
+       	  	       user_name,
+       	  	       height,
+       	  	       weight,
+       	  	       body_fat_rate,
+       	  	       muscle_rate,
+       	  	       heart_rate,
+       	  	       blood_pressure,
+       	  	       blood_sugar,
+       	  	       exercise_type,
+       	  	       exercise_duration,
+       	  	       exercise_intensity,
+       	  	       calories_burned,
+       	  	       feelings,
+       	  	       analysis_result,
+       	  	       suggestions,
+       	  	       create_date
+       	    )
+    values (
+  	  	      	#{id,jdbcType=BIGINT},
+       	  	      	#{userId,jdbcType=BIGINT},
+       	  	      	#{userName,jdbcType=VARCHAR},
+       	  	      	#{height,jdbcType=DECIMAL},
+       	  	      	#{weight,jdbcType=DECIMAL},
+       	  	      	#{bodyFatRate,jdbcType=DECIMAL},
+       	  	      	#{muscleRate,jdbcType=DECIMAL},
+       	  	      	#{heartRate,jdbcType=INTEGER},
+       	  	      	#{bloodPressure,jdbcType=VARCHAR},
+       	  	      	#{bloodSugar,jdbcType=DECIMAL},
+       	  	      	#{exerciseType,jdbcType=VARCHAR},
+       	  	      	#{exerciseDuration,jdbcType=INTEGER},
+       	  	      	#{exerciseIntensity,jdbcType=VARCHAR},
+       	  	      	#{caloriesBurned,jdbcType=DECIMAL},
+       	  	      	#{feelings,jdbcType=VARCHAR},
+       	  	      	#{analysisResult,jdbcType=VARCHAR},
+       	  	      	#{suggestions,jdbcType=VARCHAR},
+       	  	      	#{createDate,jdbcType=TIMESTAMP}
+       	    )
+  </insert>
+  
+  <insert id="insertSelective" parameterType="com.fc.test.model.auto.SysHealthMonitor">
+    insert into t_sys_health_monitor
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+          
+      <if test="id != null">
+        id,
+      </if>
+      
+         
+      <if test="userId != null">
+        user_id,
+      </if>
+      
+         
+      <if test="userName != null">
+        user_name,
+      </if>
+      
+         
+      <if test="height != null">
+        height,
+      </if>
+      
+         
+      <if test="weight != null">
+        weight,
+      </if>
+      
+         
+      <if test="bodyFatRate != null">
+        body_fat_rate,
+      </if>
+      
+         
+      <if test="muscleRate != null">
+        muscle_rate,
+      </if>
+      
+         
+      <if test="heartRate != null">
+        heart_rate,
+      </if>
+      
+         
+      <if test="bloodPressure != null">
+        blood_pressure,
+      </if>
+      
+         
+      <if test="bloodSugar != null">
+        blood_sugar,
+      </if>
+      
+         
+      <if test="exerciseType != null">
+        exercise_type,
+      </if>
+      
+         
+      <if test="exerciseDuration != null">
+        exercise_duration,
+      </if>
+      
+         
+      <if test="exerciseIntensity != null">
+        exercise_intensity,
+      </if>
+      
+         
+      <if test="caloriesBurned != null">
+        calories_burned,
+      </if>
+      
+         
+      <if test="feelings != null">
+        feelings,
+      </if>
+      
+         
+      <if test="analysisResult != null">
+        analysis_result,
+      </if>
+      
+         
+      <if test="suggestions != null">
+        suggestions,
+      </if>
+      
+         
+      <if test="createDate != null">
+        create_date,
+      </if>
+      
+         </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+          <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+          <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+          <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+          <if test="height != null">
+        #{height,jdbcType=DECIMAL},
+      </if>
+          <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+          <if test="bodyFatRate != null">
+        #{bodyFatRate,jdbcType=DECIMAL},
+      </if>
+          <if test="muscleRate != null">
+        #{muscleRate,jdbcType=DECIMAL},
+      </if>
+          <if test="heartRate != null">
+        #{heartRate,jdbcType=INTEGER},
+      </if>
+          <if test="bloodPressure != null">
+        #{bloodPressure,jdbcType=VARCHAR},
+      </if>
+          <if test="bloodSugar != null">
+        #{bloodSugar,jdbcType=DECIMAL},
+      </if>
+          <if test="exerciseType != null">
+        #{exerciseType,jdbcType=VARCHAR},
+      </if>
+          <if test="exerciseDuration != null">
+        #{exerciseDuration,jdbcType=INTEGER},
+      </if>
+          <if test="exerciseIntensity != null">
+        #{exerciseIntensity,jdbcType=VARCHAR},
+      </if>
+          <if test="caloriesBurned != null">
+        #{caloriesBurned,jdbcType=DECIMAL},
+      </if>
+          <if test="feelings != null">
+        #{feelings,jdbcType=VARCHAR},
+      </if>
+          <if test="analysisResult != null">
+        #{analysisResult,jdbcType=VARCHAR},
+      </if>
+          <if test="suggestions != null">
+        #{suggestions,jdbcType=VARCHAR},
+      </if>
+          <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+        </trim>
+  </insert>
+  
+  <select id="countByExample" parameterType="com.fc.test.model.auto.SysHealthMonitorExample" resultType="java.lang.Long">
+    select count(*) from t_sys_health_monitor
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  
+  <update id="updateByExampleSelective" parameterType="map">
+    update t_sys_health_monitor
+    <set>
+          <if test="record.id != null">
+        id = #{record.id,jdbcType=BIGINT},
+      </if>
+          <if test="record.userId != null">
+        user_id = #{record.userId,jdbcType=BIGINT},
+      </if>
+          <if test="record.userName != null">
+        user_name = #{record.userName,jdbcType=VARCHAR},
+      </if>
+          <if test="record.height != null">
+        height = #{record.height,jdbcType=DECIMAL},
+      </if>
+          <if test="record.weight != null">
+        weight = #{record.weight,jdbcType=DECIMAL},
+      </if>
+          <if test="record.bodyFatRate != null">
+        body_fat_rate = #{record.bodyFatRate,jdbcType=DECIMAL},
+      </if>
+          <if test="record.muscleRate != null">
+        muscle_rate = #{record.muscleRate,jdbcType=DECIMAL},
+      </if>
+          <if test="record.heartRate != null">
+        heart_rate = #{record.heartRate,jdbcType=INTEGER},
+      </if>
+          <if test="record.bloodPressure != null">
+        blood_pressure = #{record.bloodPressure,jdbcType=VARCHAR},
+      </if>
+          <if test="record.bloodSugar != null">
+        blood_sugar = #{record.bloodSugar,jdbcType=DECIMAL},
+      </if>
+          <if test="record.exerciseType != null">
+        exercise_type = #{record.exerciseType,jdbcType=VARCHAR},
+      </if>
+          <if test="record.exerciseDuration != null">
+        exercise_duration = #{record.exerciseDuration,jdbcType=INTEGER},
+      </if>
+          <if test="record.exerciseIntensity != null">
+        exercise_intensity = #{record.exerciseIntensity,jdbcType=VARCHAR},
+      </if>
+          <if test="record.caloriesBurned != null">
+        calories_burned = #{record.caloriesBurned,jdbcType=DECIMAL},
+      </if>
+          <if test="record.feelings != null">
+        feelings = #{record.feelings,jdbcType=VARCHAR},
+      </if>
+          <if test="record.analysisResult != null">
+        analysis_result = #{record.analysisResult,jdbcType=VARCHAR},
+      </if>
+          <if test="record.suggestions != null">
+        suggestions = #{record.suggestions,jdbcType=VARCHAR},
+      </if>
+          <if test="record.createDate != null">
+        create_date = #{record.createDate,jdbcType=TIMESTAMP},
+      </if>
+         
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  
+  
+  <update id="updateByExample" parameterType="map">
+    update t_sys_health_monitor
+    set
+            	     	 id = #{record.id,jdbcType=BIGINT},
+    	         	     	 user_id = #{record.userId,jdbcType=BIGINT},
+    	         	     	 user_name = #{record.userName,jdbcType=VARCHAR},
+    	         	     	 height = #{record.height,jdbcType=DECIMAL},
+    	         	     	 weight = #{record.weight,jdbcType=DECIMAL},
+    	         	     	 body_fat_rate = #{record.bodyFatRate,jdbcType=DECIMAL},
+    	         	     	 muscle_rate = #{record.muscleRate,jdbcType=DECIMAL},
+    	         	     	 heart_rate = #{record.heartRate,jdbcType=INTEGER},
+    	         	     	 blood_pressure = #{record.bloodPressure,jdbcType=VARCHAR},
+    	         	     	 blood_sugar = #{record.bloodSugar,jdbcType=DECIMAL},
+    	         	     	 exercise_type = #{record.exerciseType,jdbcType=VARCHAR},
+    	         	     	 exercise_duration = #{record.exerciseDuration,jdbcType=INTEGER},
+    	         	     	 exercise_intensity = #{record.exerciseIntensity,jdbcType=VARCHAR},
+    	         	     	 calories_burned = #{record.caloriesBurned,jdbcType=DECIMAL},
+    	         	     	 feelings = #{record.feelings,jdbcType=VARCHAR},
+    	         	     	 analysis_result = #{record.analysisResult,jdbcType=VARCHAR},
+    	         	     	 suggestions = #{record.suggestions,jdbcType=VARCHAR},
+    	         	     	 create_date = #{record.createDate,jdbcType=TIMESTAMP}
+    	         <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  
+  
+      <update id="updateByPrimaryKeySelective" parameterType="com.fc.test.model.auto.SysHealthMonitor">
+    update t_sys_health_monitor
+    <set>
+                          <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+                      <if test="userName != null">
+        user_name = #{userName,jdbcType=VARCHAR},
+      </if>
+                      <if test="height != null">
+        height = #{height,jdbcType=DECIMAL},
+      </if>
+                      <if test="weight != null">
+        weight = #{weight,jdbcType=DECIMAL},
+      </if>
+                      <if test="bodyFatRate != null">
+        body_fat_rate = #{bodyFatRate,jdbcType=DECIMAL},
+      </if>
+                      <if test="muscleRate != null">
+        muscle_rate = #{muscleRate,jdbcType=DECIMAL},
+      </if>
+                      <if test="heartRate != null">
+        heart_rate = #{heartRate,jdbcType=INTEGER},
+      </if>
+                      <if test="bloodPressure != null">
+        blood_pressure = #{bloodPressure,jdbcType=VARCHAR},
+      </if>
+                      <if test="bloodSugar != null">
+        blood_sugar = #{bloodSugar,jdbcType=DECIMAL},
+      </if>
+                      <if test="exerciseType != null">
+        exercise_type = #{exerciseType,jdbcType=VARCHAR},
+      </if>
+                      <if test="exerciseDuration != null">
+        exercise_duration = #{exerciseDuration,jdbcType=INTEGER},
+      </if>
+                      <if test="exerciseIntensity != null">
+        exercise_intensity = #{exerciseIntensity,jdbcType=VARCHAR},
+      </if>
+                      <if test="caloriesBurned != null">
+        calories_burned = #{caloriesBurned,jdbcType=DECIMAL},
+      </if>
+                      <if test="feelings != null">
+        feelings = #{feelings,jdbcType=VARCHAR},
+      </if>
+                      <if test="analysisResult != null">
+        analysis_result = #{analysisResult,jdbcType=VARCHAR},
+      </if>
+                      <if test="suggestions != null">
+        suggestions = #{suggestions,jdbcType=VARCHAR},
+      </if>
+                      <if test="createDate != null">
+        create_date = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+              </set>
+    where 
+            id = #{id,jdbcType=BIGINT}
+                                                                                                          
+  </update>
+
+      	      	   	      	   	      	   	      	   	      	   	      	   	      	   	      	   	      	   	      	   	      	   	      	   	       
+
+  <update id="updateByPrimaryKey" parameterType="com.fc.test.model.auto.SysHealthMonitor">
+    update t_sys_health_monitor
+    set 
+             	        	    	 			user_id = #{userId,jdbcType=BIGINT},
+		     	        	    	 			user_name = #{userName,jdbcType=VARCHAR},
+		     	        	    	 			height = #{height,jdbcType=DECIMAL},
+		     	        	    	 			weight = #{weight,jdbcType=DECIMAL},
+		     	        	    	 			body_fat_rate = #{bodyFatRate,jdbcType=DECIMAL},
+		     	        	    	 			muscle_rate = #{muscleRate,jdbcType=DECIMAL},
+		     	        	    	 			heart_rate = #{heartRate,jdbcType=INTEGER},
+		     	        	    	 			blood_pressure = #{bloodPressure,jdbcType=VARCHAR},
+		     	        	    	 			blood_sugar = #{bloodSugar,jdbcType=DECIMAL},
+		     	        	    	 			exercise_type = #{exerciseType,jdbcType=VARCHAR},
+		     	        	    	 			exercise_duration = #{exerciseDuration,jdbcType=INTEGER},
+		     	        	    	 			exercise_intensity = #{exerciseIntensity,jdbcType=VARCHAR},
+		     	        	    	 			calories_burned = #{caloriesBurned,jdbcType=DECIMAL},
+		     	        	    	 			feelings = #{feelings,jdbcType=VARCHAR},
+		     	        	    	 			analysis_result = #{analysisResult,jdbcType=VARCHAR},
+		     	        	    	 			suggestions = #{suggestions,jdbcType=VARCHAR},
+		     	        	    	 			create_date = #{createDate,jdbcType=TIMESTAMP}
+		     	        where 
+            id = #{id,jdbcType=BIGINT}
+                                                                                                              
+  </update>
+  
+                                                                     
+</mapper>

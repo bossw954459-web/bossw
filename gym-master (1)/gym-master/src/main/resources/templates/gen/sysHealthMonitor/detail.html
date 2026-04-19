@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="admin/common/html/tableHead :: tableHead(~{::title},~{::link},~{::style})">
+<title></title>
+<link th:href="@{/static/admin/user/css/user-add.css}" rel="stylesheet"/>
+<style type="text/css">
+body { background: #f5f7fa; }
+.detail-wrap { padding: 16px; }
+
+/* 顶部信息条 */
+.user-banner {
+    background: linear-gradient(135deg, #5b9bd5 0%, #3a7bd5 100%);
+    border-radius: 8px; color: #fff;
+    padding: 16px 20px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+}
+.user-banner .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+}
+.user-banner .name  { font-size: 16px; font-weight: 700; }
+.user-banner .date  { font-size: 12px; opacity: .85; margin-top: 2px; }
+
+/* 分组卡片 */
+.detail-card {
+    background: #fff; border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    margin-bottom: 14px; overflow: hidden;
+}
+.detail-card .card-header {
+    background: #f5f7fa; border-bottom: 1px solid #eee;
+    padding: 9px 16px; font-weight: 600; font-size: 13px; color: #555;
+    display: flex; align-items: center; gap: 6px;
+}
+.detail-card .card-header i { color: #5b9bd5; }
+.detail-card .card-body { padding: 12px 16px; }
+
+/* 数据行：双栏 */
+.data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.data-item { display: flex; align-items: baseline; gap: 6px; }
+.data-item .lbl { color: #888; font-size: 12px; white-space: nowrap; min-width: 80px; }
+.data-item .val { font-size: 15px; font-weight: 600; color: #333; }
+.data-item .unit { font-size: 11px; color: #aaa; }
+
+/* 强度徽章 */
+.badge-low  { background: #5cb85c; color:#fff; padding:2px 8px; border-radius:10px; font-size:12px; }
+.badge-mid  { background: #f0ad4e; color:#fff; padding:2px 8px; border-radius:10px; font-size:12px; }
+.badge-high { background: #d9534f; color:#fff; padding:2px 8px; border-radius:10px; font-size:12px; }
+
+/* 文本段落 */
+.text-block {
+    background: #f9f9f9; border-radius: 6px;
+    padding: 10px 14px; font-size: 13px;
+    line-height: 1.8; color: #555; white-space: pre-wrap;
+    min-height: 40px;
+}
+.text-block.empty { color: #bbb; font-style: italic; }
+
+.btn-close-wrap { text-align: right; padding: 4px 0 2px; }
+</style>
+</head>
+
+<body>
+<div class="detail-wrap" th:object="${SysHealthMonitor}">
+
+    <!-- 顶部用户信息条 -->
+    <div class="user-banner">
+        <div class="avatar"><i class="fa fa-user"></i></div>
+        <div>
+            <div class="name" th:text="*{userName} ?: '会员'"></div>
+            <div class="date">
+                记录时间：<span th:text="*{#dates.format(createDate,'yyyy-MM-dd HH:mm')}"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 身体数据 -->
+    <div class="detail-card">
+        <div class="card-header"><i class="fa fa-heartbeat"></i> 身体数据</div>
+        <div class="card-body">
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="lbl">身高</span>
+                    <span class="val" th:text="*{height} ?: '-'"></span>
+                    <span class="unit">cm</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">体重</span>
+                    <span class="val" th:text="*{weight} ?: '-'"></span>
+                    <span class="unit">kg</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">体脂率</span>
+                    <span class="val" th:text="*{bodyFatRate} ?: '-'"></span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">肌肉率</span>
+                    <span class="val" th:text="*{muscleRate} ?: '-'"></span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">心率</span>
+                    <span class="val" th:text="*{heartRate} ?: '-'"></span>
+                    <span class="unit">次/分</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">血压</span>
+                    <span class="val" th:text="*{bloodPressure} ?: '-'"></span>
+                    <span class="unit">mmHg</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">血糖</span>
+                    <span class="val" th:text="*{bloodSugar} ?: '-'"></span>
+                    <span class="unit">mmol/L</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 运动数据 -->
+    <div class="detail-card">
+        <div class="card-header"><i class="fa fa-bicycle"></i> 运动数据</div>
+        <div class="card-body">
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="lbl">运动类型</span>
+                    <span class="val" th:text="*{exerciseType} ?: '-'"></span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">运动时长</span>
+                    <span class="val" th:text="*{exerciseDuration} ?: '-'"></span>
+                    <span class="unit">分钟</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">运动强度</span>
+                    <span th:if="*{exerciseIntensity == '低强度'}" class="badge-low" th:text="*{exerciseIntensity}"></span>
+                    <span th:if="*{exerciseIntensity == '中强度'}" class="badge-mid" th:text="*{exerciseIntensity}"></span>
+                    <span th:if="*{exerciseIntensity == '高强度'}" class="badge-high" th:text="*{exerciseIntensity}"></span>
+                    <span th:if="*{exerciseIntensity == null or exerciseIntensity == ''}" class="val">-</span>
+                </div>
+                <div class="data-item">
+                    <span class="lbl">消耗卡路里</span>
+                    <span class="val" th:text="*{caloriesBurned} ?: '-'"></span>
+                    <span class="unit">kcal</span>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <div style="font-size:12px;color:#888;margin-bottom:4px;">运动感受</div>
+                <div th:if="*{feelings != null and feelings != ''}"
+                     class="text-block" th:text="*{feelings}"></div>
+                <div th:if="*{feelings == null or feelings == ''}"
+                     class="text-block empty">暂无记录</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 健康分析 -->
+    <div class="detail-card" th:if="${SysHealthMonitor.analysisResult != null and SysHealthMonitor.analysisResult != ''}">
+        <div class="card-header"><i class="fa fa-bar-chart"></i> 健康分析</div>
+        <div class="card-body">
+            <div class="text-block" th:text="*{analysisResult}"></div>
+        </div>
+    </div>
+
+    <!-- 健康建议 -->
+    <div class="detail-card" th:if="${SysHealthMonitor.suggestions != null and SysHealthMonitor.suggestions != ''}">
+        <div class="card-header"><i class="fa fa-lightbulb-o"></i> 健康建议</div>
+        <div class="card-body">
+            <div class="text-block" th:text="*{suggestions}"></div>
+        </div>
+    </div>
+
+    <div class="btn-close-wrap">
+        <button onclick="$.modal.close()" class="btn btn-default" type="button">
+            <i class="fa fa-times"></i> 关闭
+        </button>
+    </div>
+
+</div>
+
+<div th:include="admin/common/html/js :: onload_js"></div>
+<script th:src="@{/static/admin/assets/js/layer/layer.js}"></script>
+<script th:src="@{/static/admin/assets/js/blockUI/jquery.blockUI.js}"></script>
+</body>
+</html>

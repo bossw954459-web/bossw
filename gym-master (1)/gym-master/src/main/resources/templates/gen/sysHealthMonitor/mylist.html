@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.pollix.at/thymeleaf/shiro">
+<head th:replace="admin/common/html/head :: head_Normal(~{::title},~{::link},~{::style})">
+<title th:text=${title}></title>
+<link rel="stylesheet" th:href="@{/static/admin/assets/js/button/ladda/ladda.min.css}">
+<link th:href="@{/static/admin/assets/js/bootstrap/css/bootstrap-table/bootstrap-table.min.css}" rel="stylesheet"/>
+<style type="text/css">
+/* 卡片统计区 */
+.health-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-card {
+    flex: 1; min-width: 120px;
+    background: #fff; border-radius: 8px;
+    border-left: 4px solid #5b9bd5;
+    padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+.stat-card.green  { border-left-color: #5cb85c; }
+.stat-card.orange { border-left-color: #f0ad4e; }
+.stat-card.red    { border-left-color: #d9534f; }
+.stat-card .val   { font-size: 22px; font-weight: 700; color: #333; }
+.stat-card .lbl   { font-size: 12px; color: #888; margin-top: 2px; }
+
+/* 表格优化 */
+#dataTable th { background: #f5f7fa; font-weight: 600; white-space: nowrap; }
+#dataTable td { vertical-align: middle; white-space: nowrap; }
+.badge-low    { background: #5cb85c; }
+.badge-mid    { background: #f0ad4e; }
+.badge-high   { background: #d9534f; }
+</style>
+</head>
+
+<body id="listbody">
+<div class="wrap-fluid">
+    <div class="container-fluid paper-wrap bevel tlbr">
+        <div th:replace="admin/common/html/title :: title(${title},${parenttitle},${isMsg},${msgHTML})"></div>
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <!-- 统计卡片 -->
+                    <div class="health-stats" id="statsArea" style="display:none">
+                        <div class="stat-card">
+                            <div class="val" id="statCount">-</div>
+                            <div class="lbl">记录总数</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="val" id="statWeight">-</div>
+                            <div class="lbl">最近体重 (kg)</div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="val" id="statFat">-</div>
+                            <div class="lbl">最近体脂率 (%)</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div class="val" id="statHeart">-</div>
+                            <div class="lbl">最近心率</div>
+                        </div>
+                    </div>
+
+                    <!-- 搜索 -->
+                    <div class="nest" id="inlineClose">
+                        <div class="title-alt">
+                            <h6>搜索条件</h6>
+                            <div class="titleClose"><a class="gone" href="#inlineClose"><span class="entypo-cancel"></span></a></div>
+                            <div class="titleToggle"><a class="nav-toggle-alt" href="#search_div"><span class="entypo-down-open"></span></a></div>
+                        </div>
+                        <div class="body-nest" id="search_div" style="display:none">
+                            <form role="form" class="form-inline">
+                                <div class="form-group">
+                                    <input type="text" name="searchText" placeholder="搜索运动类型" class="form-control">
+                                </div>
+                                <button onclick="$.table.search(this)" class="btn btn-success" type="button">
+                                    <i class="fa fa-search"></i>&nbsp;搜索
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 列表 -->
+                    <div class="nest" id="Blank_PageClose">
+                        <div class="title-alt">
+                            <h6><i class="fa fa-heartbeat" style="color:#d9534f;margin-right:6px;"></i>我的健康监测记录</h6>
+                            <div class="titleClose"><a class="gone" href="#Blank_PageClose"><span class="entypo-cancel"></span></a></div>
+                            <div class="titleToggle"><a class="nav-toggle-alt" href="#Blank_Page_Content"><span class="entypo-up-open"></span></a></div>
+                        </div>
+                        <div class="body-nest" id="Blank_Page_Content">
+                            <div class="btn-group hidden-xs" id="exampleTableEventsToolbar" role="group">
+                                <button onclick="$.operate.add()" type="button" class="btn btn-primary">
+                                    <span class="entypo-plus-squared"></span>&nbsp;新增记录
+                                </button>
+                            </div>
+                            <table id="dataTable" class="table-striped footable-res footable metro-blue" data-page-size="10"></table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:include="admin/common/html/rightHide :: rightHide"></div>
+<div th:include="admin/common/html/js :: onload_js"></div>
+<script th:src="@{/static/admin/assets/js/bootstrap/js/bootstrap-table/bootstrap-table.min.js}"></script>
+<script th:src="@{/static/admin/assets/js/bootstrap/js/bootstrap-table/locale/bootstrap-table-zh-CN.min.js}"></script>
+<script th:src="@{/static/admin/assets/js/bootstrap/js/base_list.js}"></script>
+<script th:src="@{/static/admin/assets/js/bootstrap/extensions/export/bootstrap-table-export.js}"></script>
+<script th:src="@{/static/admin/assets/js/bootstrap/extensions/export/tableExport.js}"></script>
+<script th:src="@{/static/admin/assets/js/layer/layer.js}"></script>
+<script th:src="@{/static/admin/assets/js/blockUI/jquery.blockUI.js}"></script>
+
+<script type="text/javascript">
+var dataUrl   = window.rootPath + "/SysHealthMonitorController/mylist";
+var removeUrl = window.rootPath + "/SysHealthMonitorController/remove";
+var createUrl = window.rootPath + "/SysHealthMonitorController/add";
+var updateUrl = window.rootPath + "/SysHealthMonitorController/edit/{id}";
+var detailUrl = window.rootPath + "/SysHealthMonitorController/detail/{id}";
+
+// 运动强度徽章
+function intensityBadge(val) {
+    if (!val) return '-';
+    var cls = val === '低强度' ? 'badge-low' : val === '中强度' ? 'badge-mid' : 'badge-high';
+    return '<span class="badge ' + cls + '">' + val + '</span>';
+}
+
+var options = {
+    dataUrl: dataUrl, createUrl: createUrl, updateUrl: updateUrl,
+    removeUrl: removeUrl, modalName: "", search: false,
+    dataColumns: [
+        { checkbox: true },
+        { field: 'createDate',        title: '记录时间',    width: 150 },
+        { field: 'height',            title: '身高 (cm)',   width: 90 },
+        { field: 'weight',            title: '体重 (kg)',   width: 90 },
+        { field: 'bodyFatRate',       title: '体脂率 (%)',  width: 90 },
+        { field: 'muscleRate',        title: '肌肉率 (%)',  width: 90 },
+        { field: 'heartRate',         title: '心率',        width: 80 },
+        { field: 'bloodPressure',     title: '血压',        width: 100 },
+        { field: 'bloodSugar',        title: '血糖',        width: 80 },
+        { field: 'exerciseType',      title: '运动类型',    width: 100 },
+        { field: 'exerciseDuration',  title: '时长 (分钟)', width: 100 },
+        { field: 'exerciseIntensity', title: '运动强度',    width: 90,
+          formatter: function(v) { return intensityBadge(v); } },
+        { field: 'caloriesBurned',    title: '消耗卡路里',  width: 100 },
+        {
+            title: '操作', width: 160,
+            formatter: function(value, row) {
+                return [
+                    '<a class="btn btn-info btn-xs" href="#" onclick="showDetail(\'' + row.id + '\')"><i class="fa fa-eye"></i> 详情</a> ',
+                    '<a class="btn btn-success btn-xs" href="#" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i> 编辑</a> ',
+                    '<a class="btn btn-danger btn-xs" href="#" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i> 删除</a>'
+                ].join('');
+            }
+        }
+    ]
+};
+
+function showDetail(id) {
+    $.modal.open("健康监测详情", detailUrl.replace("{id}", id), 700, 520);
+}
+
+$(function() {
+    var oTab = $.table.oTableInit(options);
+    oTab.Init();
+
+    // 数据加载后更新统计卡片
+    $('#dataTable').on('load-success.bs.table', function(e, data) {
+        if (data && data.rows && data.rows.length > 0) {
+            var rows = data.rows;
+            var latest = rows[0];
+            $('#statCount').text(data.total || rows.length);
+            $('#statWeight').text(latest.weight || '-');
+            $('#statFat').text(latest.bodyFatRate ? latest.bodyFatRate + '%' : '-');
+            $('#statHeart').text(latest.heartRate || '-');
+            $('#statsArea').show();
+        }
+    });
+});
+</script>
+</body>
+</html>
